@@ -31,6 +31,7 @@ import {
   Person as PersonIcon,
   Info as InfoIcon,
 } from '@mui/icons-material';
+import Footer from '../Footer/Footer';
 
 const drawerWidth = 240;
 
@@ -98,101 +99,110 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   );
 
   return (
-    <Box sx={{ display: 'flex' }}>
-      {/* App Bar */}
-      <AppBar
-        position="fixed"
-        sx={{
-          width: { md: `calc(100% - ${drawerWidth}px)` },
-          ml: { md: `${drawerWidth}px` },
-        }}
-      >
-        <Toolbar>
-          {isMobile && (
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-              onClick={handleDrawerToggle}
-              sx={{ mr: 2 }}
-            >
-              <MenuIcon />
-            </IconButton>
-          )}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexGrow: 1 }}>
-            {!isMobile && (
-              <>
-                <ScienceIcon />
+    <Box sx={{ display: 'flex', minHeight: '100vh', flexDirection: 'column' }}>
+      <Box sx={{ display: 'flex', flex: 1 }}>
+        {/* App Bar */}
+        <AppBar
+          position="fixed"
+          sx={{
+            width: { md: `calc(100% - ${drawerWidth}px)` },
+            ml: { md: `${drawerWidth}px` },
+          }}
+        >
+          <Toolbar>
+            {isMobile && (
+              <IconButton
+                color="inherit"
+                aria-label="open drawer"
+                edge="start"
+                onClick={handleDrawerToggle}
+                sx={{ mr: 2 }}
+              >
+                <MenuIcon />
+              </IconButton>
+            )}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexGrow: 1 }}>
+              {!isMobile && (
+                <>
+                  <ScienceIcon />
+                  <Typography variant="h6" noWrap component="div">
+                    S.A.G.E
+                  </Typography>
+                </>
+              )}
+              {isMobile && (
                 <Typography variant="h6" noWrap component="div">
                   S.A.G.E
                 </Typography>
-              </>
-            )}
-            {isMobile && (
-              <Typography variant="h6" noWrap component="div">
-                S.A.G.E
-              </Typography>
-            )}
-          </Box>
-          <Typography variant="body2" sx={{ opacity: 0.8 }}>
-            Synthetic Audience Generation Engine
-          </Typography>
-        </Toolbar>
-      </AppBar>
+              )}
+            </Box>
+            <Typography variant="body2" sx={{ opacity: 0.8 }}>
+              Synthetic Audience Generation Engine
+            </Typography>
+          </Toolbar>
+        </AppBar>
 
-      {/* Navigation Drawer */}
-      <Box
-        component="nav"
-        sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}
-        aria-label="navigation"
-      >
-        {/* Mobile drawer */}
-        <Drawer
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{
-            keepMounted: true, // Better mobile performance
-          }}
+        {/* Navigation Drawer */}
+        <Box
+          component="nav"
+          sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}
+          aria-label="navigation"
+        >
+          {/* Mobile drawer */}
+          <Drawer
+            variant="temporary"
+            open={mobileOpen}
+            onClose={handleDrawerToggle}
+            ModalProps={{
+              keepMounted: true, // Better mobile performance
+            }}
+            sx={{
+              display: { xs: 'block', md: 'none' },
+              '& .MuiDrawer-paper': {
+                boxSizing: 'border-box',
+                width: drawerWidth,
+              },
+            }}
+          >
+            {drawer}
+          </Drawer>
+
+          {/* Desktop drawer */}
+          <Drawer
+            variant="permanent"
+            sx={{
+              display: { xs: 'none', md: 'block' },
+              '& .MuiDrawer-paper': {
+                boxSizing: 'border-box',
+                width: drawerWidth,
+              },
+            }}
+            open
+          >
+            {drawer}
+          </Drawer>
+        </Box>
+
+        {/* Main Content */}
+        <Box
+          component="main"
           sx={{
-            display: { xs: 'block', md: 'none' },
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              width: drawerWidth,
-            },
+            flexGrow: 1,
+            width: { md: `calc(100% - ${drawerWidth}px)` },
+            display: 'flex',
+            flexDirection: 'column',
           }}
         >
-          {drawer}
-        </Drawer>
-
-        {/* Desktop drawer */}
-        <Drawer
-          variant="permanent"
-          sx={{
-            display: { xs: 'none', md: 'block' },
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              width: drawerWidth,
-            },
-          }}
-          open
-        >
-          {drawer}
-        </Drawer>
+          <Toolbar /> {/* Spacer for app bar */}
+          <Container maxWidth="xl" sx={{ mt: 2, mb: 4, flex: 1 }}>
+            {children}
+          </Container>
+        </Box>
       </Box>
 
-      {/* Main Content */}
-      <Box
-        component="main"
-        sx={{
-          flexGrow: 1,
-          width: { md: `calc(100% - ${drawerWidth}px)` },
-        }}
-      >
-        <Toolbar /> {/* Spacer for app bar */}
-        <Container maxWidth="xl" sx={{ mt: 2, mb: 4 }}>
-          {children}
-        </Container>
+      {/* Footer */}
+      <Box sx={{ width: { md: `calc(100% - ${drawerWidth}px)` }, ml: { md: `${drawerWidth}px` } }}>
+        <Footer />
       </Box>
     </Box>
   );

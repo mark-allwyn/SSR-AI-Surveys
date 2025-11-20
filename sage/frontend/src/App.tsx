@@ -26,6 +26,9 @@ import SurveyHistoryPage from './pages/SurveyHistoryPage';
 import SurveyRunDetailPage from './pages/SurveyRunDetailPage';
 import GroundTruthTestingPage from './pages/GroundTruthTestingPage';
 import SystemOverviewPage from './pages/SystemOverviewPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import LicensePage from './pages/LicensePage';
 
 // Create React Query client
 const queryClient = new QueryClient({
@@ -172,6 +175,11 @@ const App: React.FC = () => {
 
                 {/* Ground Truth Testing - experimentation */}
                 <Route path="/ground-truth" element={<GroundTruthTestingPage />} />
+
+                {/* Legal pages */}
+                <Route path="/privacy" element={<PrivacyPolicyPage />} />
+                <Route path="/terms" element={<TermsOfServicePage />} />
+                <Route path="/license" element={<LicensePage />} />
 
                 {/* Redirect unknown routes to home */}
                 <Route path="*" element={<Navigate to="/" replace />} />
